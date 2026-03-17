@@ -21,19 +21,6 @@ async def handle_all_callbacks(callback: CallbackQuery, state: FSMContext):
     print(f"DEBUG: User ID: {callback.from_user.id}")
     
     try:
-        # Bu callbacklar uchun alohida (filtered) handlerlar bor.
-        # Catch-all ularni ishlatmasin, aks holda 2 marta ishlashi mumkin.
-        if (
-            callback.data.startswith("select_service:")
-            or callback.data.startswith("confirm_service:")
-            or callback.data == "back_to_services"
-            or callback.data.startswith("history_date:")
-            or callback.data == "back_to_taxi_menu"
-            or callback.data.startswith("cancel_trip:")
-            or callback.data.startswith("confirm_cancel:")
-        ):
-            raise SkipHandler()
-
         if callback.data.startswith("select_service:"):
             await handle_select_service_impl(callback, state)
         # Note callback handlers
