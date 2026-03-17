@@ -71,9 +71,19 @@ async def handle_all_callbacks(callback: CallbackQuery, state: FSMContext):
             await callback.answer("Noma'lum callback")
     except Exception as e:
         import traceback
-        print(f"DEBUG: Callback handler error: {e}")
-        print(f"DEBUG: Traceback: {traceback.format_exc()}")
-        await callback.answer(f"Xatolik: {str(e)}")
+        import sys
+        error_msg = str(e) if str(e) else "Unknown error"
+        traceback_str = traceback.format_exc()
+        print(f"DEBUG: Callback handler error: {error_msg}")
+        print(f"DEBUG: Exception type: {type(e).__name__}")
+        print(f"DEBUG: Traceback: {traceback_str}")
+        print(f"DEBUG: Callback data: {callback.data}")
+        print(f"DEBUG: User ID: {callback.from_user.id}")
+        
+        try:
+            await callback.answer(f"Xatolik: {error_msg}")
+        except Exception as answer_error:
+            print(f"DEBUG: Failed to answer callback: {answer_error}")
 
 
 async def handle_select_service_impl(callback: CallbackQuery, state: FSMContext):
@@ -317,21 +327,32 @@ async def handle_back_to_services_impl(callback: CallbackQuery, state: FSMContex
 
 async def handle_history_date_selection(callback: CallbackQuery, state: FSMContext):
     """Tarix uchun sana tanlash"""
+    print(f"DEBUG: handle_history_date_selection called with data: {callback.data}")
+    
     await callback.answer("Sana tanlandi...")
     
-    # Callback datadan sanalarni olish
-    parts = callback.data.split(":")
-    start_date = parts[1]
-    end_date = parts[2]
-    
-    # Offset ni olish (agar bor bo'lsa)
-    offset = 0
-    if len(parts) > 3:
-        offset = int(parts[3])
-    
     try:
+        # Callback datadan sanalarni olish
+        parts = callback.data.split(":")
+        print(f"DEBUG: Callback parts: {parts}")
+        
+        if len(parts) < 3:
+            raise ValueError(f"Invalid callback data format: {callback.data}")
+        
+        start_date = parts[1]
+        end_date = parts[2]
+        print(f"DEBUG: Start date: {start_date}, End date: {end_date}")
+        
+        # Offset ni olish (agar bor bo'lsa)
+        offset = 0
+        if len(parts) > 3:
+            offset = int(parts[3])
+            print(f"DEBUG: Offset: {offset}")
+        
         # Foydalanuvchi buyurtmalarini olish (limit 10, offset bilan)
         telegram_id = callback.from_user.id
+        print(f"DEBUG: Getting trips for user {telegram_id}")
+        
         trips = await api_client.get_user_trips(telegram_id, start_date=start_date, end_date=end_date, limit=10, offset=offset)
         
         print(f"History trips API response: {trips}")
@@ -422,8 +443,17 @@ async def handle_history_date_selection(callback: CallbackQuery, state: FSMConte
             )
     
     except Exception as e:
+        import traceback
+        error_msg = str(e) if str(e) else "Unknown error"
+        traceback_str = traceback.format_exc()
+        print(f"DEBUG: History selection error: {error_msg}")
+        print(f"DEBUG: Exception type: {type(e).__name__}")
+        print(f"DEBUG: Traceback: {traceback_str}")
+        print(f"DEBUG: Callback data: {callback.data}")
+        
         await callback.message.answer(
-            f"❌ Tarixni yuklashda xatolik: {str(e)}",
+            f"❌ Tarixni yuklashda xatolik: {error_msg}\n\n"
+            "Qaytadan urinib ko'ring:",
             reply_markup=get_taxi_menu_keyboard()
         )
 
