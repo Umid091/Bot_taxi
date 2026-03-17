@@ -70,7 +70,9 @@ async def handle_all_callbacks(callback: CallbackQuery, state: FSMContext):
             print(f"DEBUG: Unhandled callback: {callback.data}")
             await callback.answer("Noma'lum callback")
     except Exception as e:
+        import traceback
         print(f"DEBUG: Callback handler error: {e}")
+        print(f"DEBUG: Traceback: {traceback.format_exc()}")
         await callback.answer(f"Xatolik: {str(e)}")
 
 
