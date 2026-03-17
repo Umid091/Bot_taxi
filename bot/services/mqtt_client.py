@@ -9,13 +9,15 @@ import threading
 logger = logging.getLogger(__name__)
 
 class MQTTTripStatusListener:
-    def __init__(self, broker_host: str = "localhost", broker_port: int = 1883):
+    def __init__(self, broker_host: str = "85.239.63.24", broker_port: int = 1883):
         self.broker_host = broker_host
         self.broker_port = broker_port
         self.client = MQTTClient()
         self.trip_listeners: Dict[int, Callable] = {}  # trip_id -> callback function
         self.connected = False
         self.loop = None
+        self.username = "taxi_user"
+        self.password = "Elbek780900e"
         
         # MQTT callback larni o'rnatish
         self.client.on_connect = self._on_connect
@@ -91,6 +93,10 @@ class MQTTTripStatusListener:
             # Event loop ni saqlash
             self.loop = asyncio.get_running_loop()
             print(f"DEBUG: Event loop saved: {self.loop}")
+            
+            # Authentication bilan ulanish
+            self.client.username_pw_set(self.username, self.password)
+            print(f"DEBUG: MQTT credentials set for user: {self.username}")
             
             self.client.connect(self.broker_host, self.broker_port, 60)
             self.client.loop_start()
