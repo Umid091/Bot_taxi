@@ -5,19 +5,21 @@ from typing import Dict, Any, Callable, Optional
 from paho.mqtt.client import Client as MQTTClient
 from paho.mqtt.client import MQTTMessage
 import threading
+from bot.config import config
 
 logger = logging.getLogger(__name__)
 
 class MQTTTripStatusListener:
-    def __init__(self, broker_host: str = "85.239.63.24", broker_port: int = 1883):
-        self.broker_host = broker_host
-        self.broker_port = broker_port
+    def __init__(self, broker_host: str = None, broker_port: int = None):
+        # .env fayldan olish
+        self.broker_host = broker_host or getattr(config, 'MQTT_BROKER_HOST', 'localhost')
+        self.broker_port = broker_port or getattr(config, 'MQTT_BROKER_PORT', 1883)
         self.client = MQTTClient()
         self.trip_listeners: Dict[int, Callable] = {}  # trip_id -> callback function
         self.connected = False
         self.loop = None
-        self.username = "taxi_user"
-        self.password = "Elbek780900e"
+        self.username = getattr(config, 'MQTT_USERNAME', 'taxi_user')
+        self.password = getattr(config, 'MQTT_PASSWORD', 'Elbek780900e')
         
         # MQTT callback larni o'rnatish
         self.client.on_connect = self._on_connect

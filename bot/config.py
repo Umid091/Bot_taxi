@@ -22,5 +22,11 @@ class Config:
     
     # So'rovlar uchun timeout
     REQUEST_TIMEOUT: int = 30
+    
+    # MQTT Broker Configuration
+    MQTT_BROKER_HOST: str = os.getenv("MQTT_BROKER_HOST", "localhost")
+    MQTT_BROKER_PORT: int = int(os.getenv("MQTT_BROKER_PORT", "1883"))
+    MQTT_USERNAME: str = os.getenv("MQTT_USERNAME", "taxi_user")
+    MQTT_PASSWORD: str = os.getenv("MQTT_PASSWORD", "Elbek780900e")
 
 config = Config()
