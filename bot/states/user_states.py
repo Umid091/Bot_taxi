@@ -22,11 +22,12 @@ class TaxiStates(StatesGroup):
 
 
 class CommerceStates(StatesGroup):
-    """Commerce xizmatlari uchun state'lar"""
-    browsing_categories = State()
-    browsing_products = State()
-    viewing_product = State()
-    adding_to_cart = State()
+    """Commerce xizmatlari (Yandex Eats/Glovo flow) uchun state'lar"""
+    waiting_ecommerce_location = State()
+    browsing_commerce_categories = State()
+    browsing_commerce_stores = State()
+    browsing_commerce_products = State()
+    viewing_cart = State()
     checkout = State()
 
 

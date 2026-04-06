@@ -75,8 +75,8 @@ def register_handlers(dp: Dispatcher):
     """Handlerlarni ro'yxatdan o'tkazish"""
     dp.include_router(start.router)
     dp.include_router(auth.router)
-    dp.include_router(taxi.router)
     dp.include_router(commerce.router)
+    dp.include_router(taxi.router)
 
 
 async def main():

@@ -31,10 +31,12 @@ def get_phone_keyboard() -> ReplyKeyboardMarkup:
     return builder.as_markup(resize_keyboard=True)
 
 
-def get_location_keyboard() -> ReplyKeyboardMarkup:
+def get_location_keyboard(has_last_location: bool=False) -> ReplyKeyboardMarkup:
     """Lokatsiya yuborish klaviaturasi"""
     builder = ReplyKeyboardBuilder()
     builder.add(KeyboardButton(text="📍 Lokatsiyani yuborish", request_location=True))
+    if has_last_location:
+        builder.add(KeyboardButton(text="📍 Oxirgi manzilni ishlatish"))
     builder.add(KeyboardButton(text="🔙 Orqaga"))
     builder.adjust(1)
     return builder.as_markup(resize_keyboard=True)

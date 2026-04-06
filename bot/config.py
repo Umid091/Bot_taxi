@@ -3,10 +3,10 @@ from typing import Optional
 
 class Config:
     # Telegram Bot Token
-    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "8498756232:AAHgJXU3O0RJbydYxznjupulhRmoL7N0R2I")
-    
+    # BOT_TOKEN: str = os.getenv("BOT_TOKEN", "8498756232:AAHgJXU3O0RJbydYxznjupulhRmoL7N0R2I")
+    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "8592477442:AAFj0hV_g98nJkskzITmwVGaBooiApvkOiQ")
     # Backend API
-    API_BASE_URL: str = os.getenv("API_BASE_URL", "http://localhost:8000")
+    API_BASE_URL: str = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
     
     # Database (agar kerak bo'lsa)
     DATABASE_URL: Optional[str] = os.getenv("DATABASE_URL")
